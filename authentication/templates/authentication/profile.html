@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}
+    My Profile
+{% endblock %}
+
+
+{% block content %}
+    <h2>My Profile</h2>
+
+    <img src = "{{ request.user.profile.image.url }}" alt = "Profile image" width = "150" height = "150">
+    <p><strong>Username: </strong>{{ request.user.username }}</p>
+    <p><strong>Email: </strong>{{ request.user.email }}</p>
+
+    <h3>Edit Profile</h3>
+
+    <form method = "post" enctype = "multipart/form-data">
+        {% csrf_token %}
+        {{ u_form.as_p }}
+        {{ p_form.as_p }}
+        <button type = "submit">Save Changes</button>
+    </form>
+
+    <a href = "{% url "home" %}" class = "button">Homepage</a>
+    <a href = "{% url "password_change" %}">Change Password</a>
+
+{% endblock %}
+
+
+{% comment %} 
+    The syntax enctype = "multipart/form-data" is the mandatory encoding type you must 
+    include in your HTML <form> tag when you want the user to upload a file (like an image, 
+    PDF, or document) to the server.
+
+    It tells the browser how to package the data before sending it over HTTP.
+
+    Component	                    Purpose
+    enctype	                Encoding Type: Specifies how the browser should encode the form data.
+    "multipart/form-data":	The Value: This instructs the browser to break the form data into 
+                            multiple parts. This is essential because files are binary data and 
+                            cannot be sent using the default text-only encoding 
+                            (application/x-www-form-urlencoded).
+
+    Without enctype="multipart/form-data", your back-end (like Django or any other framework)
+    will not be able to correctly parse and save the uploaded file.
+
+{% endcomment %}
+
+

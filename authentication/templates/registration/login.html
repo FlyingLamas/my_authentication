@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}
+{% endblock %}
+
+{% block content %}
+    <form method = "POST">
+        {% csrf_token %}
+        <p>
+            <div>
+                <label for = "username">Username</label>
+                <input type = "text" id = "username" name = "username" required>    
+                {% comment %} In name = username, username becomes the key in request.post dictionary like object. {% endcomment %}
+            </div>  
+        </p>
+        
+        <p>
+            <div>
+                <label for = "password">Password</label>
+                <input type = "password" id = "password" name = "password" required>
+            </div>
+        </p>
+
+        {% if form.non_field_errors %}
+            {{ form.non_field_errors }}
+        {% endif %}
+
+        <button type = "submit">Login</button>
+        
+    </form>
+
+    <p>
+        <a href = "{% url "sign_up" %}" class = "button">Sign up</a>
+        <a href = "{% url "password_reset" %}">Forgot Password</a>
+    </p>
+
+{% endblock %}
+
+
+
+{% comment %} The following method works, but because we want more control we use above code, which is manual way of rendering the form {% endcomment %}
+{% comment %} Follwoing code is older version of code {% endcomment %}
+{% comment %} Above version is similar to what is used in real world. {% endcomment %}
+
+{% comment %} 
+{% block content %}
+    <h2>Login</h2>
+    <form method = "post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input type = "submit" value = "Login"/>
+        <input type = "hidden" name = "next" value = "{% url "home" %}"/>
+    </form>
+
+    <a href = "{% url "register" %}" class = "button">Sign up</a>
+
+{% endblock %}
+ {% endcomment %}
+
